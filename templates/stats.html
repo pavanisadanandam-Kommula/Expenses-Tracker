@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Statistics{% endblock %}
+{% block content %}
+<div class="container">
+    <h2>📊 Expense Statistics</h2>
+    <p><strong>Total Expenses:</strong> {{ total | round(2) }}</p>
+    {% if by_category %}
+    <h3>Spending by Category</h3>
+    <table>
+        <thead>
+            <tr><th>Category</th><th>Amount</th></tr>
+        </thead>
+        <tbody>
+        {% for cat, amt in by_category.items() %}
+            <tr><td>{{ cat }}</td><td>{{ amt | round(2) }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No expenses recorded yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Category – {{ category }}{% endblock %}
+{% block content %}
+<div class="container">
+    <h2>📂 Category: {{ category }}</h2>
+    {% if expenses %}
+    <table>
+        <thead>
+            <tr><th>#</th><th>Amount</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+        {% for exp in expenses %}
+            <tr>
+                <td>{{ loop.index0 }}</td>
+                <td>💲 {{ "{:.2f}".format(exp.amount) }}</td>
+                <td>{{ exp.description }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No expenses found for this category.</p>
+    {% endif %}
+</div>
+{% endblock %}

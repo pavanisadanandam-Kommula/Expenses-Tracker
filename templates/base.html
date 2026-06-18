@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Expense Tracker{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <header class="header">
+        <h1>💰 <span class="title">Expense Tracker</span> 💰</h1>
+        <nav class="nav">
+            <a href="{{ url_for('index') }}">🏠 Home</a>
+            <a href="{{ url_for('list_expenses') }}">📋 All Expenses</a>
+            <a href="{{ url_for('add_expense') }}">➕ Add Expense</a>
+            <a href="{{ url_for('search') }}">🔍 Search</a>
+            <a href="{{ url_for('stats') }}">📊 Stats</a>
+        </nav>
+    </header>
+    <main class="main">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+        <p>© 2026 Decode Labs Internship • Beginner-friendly</p>
+    </footer>
+</body>
+</html>

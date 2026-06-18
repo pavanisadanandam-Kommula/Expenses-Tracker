@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}All Expenses{% endblock %}
+{% block content %}
+<div class="container">
+    <h2>All Recorded Expenses</h2>
+    {% if expenses %}
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for exp in expenses %}
+            <tr>
+                <td>{{ loop.index0 }}</td>
+                <td>{{ exp.amount | round(2) }}</td>
+                <td>{{ exp.category }}</td>
+                <td>{{ exp.description }}</td>
+                <td>
+                    <form method="post" action="{{ url_for('delete_expense', exp_id=loop.index0) }}" style="display:inline;">
+                        <button type="submit" title="Delete" onclick="return confirm('Are you sure?');">🗑️</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="lead">📂 No expenses have been added yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

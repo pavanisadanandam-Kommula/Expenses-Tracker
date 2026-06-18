@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Search Expenses{% endblock %}
+{% block content %}
+<div class="container">
+    <h2>🔍 Search Expenses by Category</h2>
+    <form method="post" action="{{ url_for('search') }}">
+        <div>
+            <label for="category">Category</label>
+            <input type="text" name="category" id="category" placeholder="e.g., Food" required />
+        </div>
+        <div style="margin-top:1rem;">
+            <input type="submit" value="Search" />
+        </div>
+    </form>
+</div>
+{% endblock %}
